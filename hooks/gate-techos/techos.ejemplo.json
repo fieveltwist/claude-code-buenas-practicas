@@ -1,0 +1,24 @@
+{
+  "modo": "aviso",
+  "_modo": "off = apagado | aviso = log + mensaje, sin bloquear | bloqueo = niega herramientas al pasar el techo. Empieza en aviso unas semanas y calibra con el log antes de pasar a bloqueo.",
+  "metrica": "contexto_ultimo_msg",
+  "_metrica": "contexto_ultimo_msg = contexto del último mensaje del subagente (coincide con el total del harness en nuestras mediciones). Alternativa: acum_dedup_sin_cache_read = input + output + cache_write deduplicado por message.id.",
+  "techos_tokens": { "opus": 250000, "sonnet": 250000, "haiku": 250000 },
+  "avisar_al_pct": 0.8,
+  "modelos_caros": ["opus"],
+  "ventana_opus_s": 1800,
+  "exigir_techo_en_prompt": true,
+  "patron_techo": "techo|tope|ceiling|l[ií]mite de (costo|tokens|gasto)|US\\$\\s*\\d|\\d+\\s*k\\s*tokens|\\d{3}[.,]?\\d{3}\\s*tokens",
+  "log": "~/.claude/buenas-practicas/gate-techos.jsonl",
+  "estado": "~/.claude/buenas-practicas/gate-techos-estado.json",
+  "gracia_tools": ["Write", "Edit"],
+  "gracia_n": 1,
+  "_gracia": "Tras el techo se permite 1 Write/Edit por subagente para guardar el entregable. Después, deny en modo bloqueo.",
+  "modelos_bloqueables": ["opus"],
+  "_modelos_bloqueables": "En modo bloqueo solo estas familias se bloquean; las demás quedan siempre en solo-log (útil para calibrar techos sin frenar trabajo barato).",
+  "guardia_escritura": {
+    "agentes": ["mi-agente-investigador-web"],
+    "permitido_regex": "/mi-proyecto/salidas/",
+    "_nota": "Agentes que leen contenido no confiable de Internet y tienen Write/Edit: restringe dónde pueden escribir. Pon aquí el tipo de agente (subagent_type) y la regex de rutas permitidas; la ruta se resuelve con realpath."
+  }
+}

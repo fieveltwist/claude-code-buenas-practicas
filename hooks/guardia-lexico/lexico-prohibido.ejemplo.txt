@@ -1,0 +1,22 @@
+# Una expresión regular extendida (ERE) por línea. Se une con | y se busca como palabra completa.
+# Ejemplo: formas de voseo rioplatense para quien quiere español neutro o de otro país.
+# Regla de oro: incluye solo formas inequívocas; no agregues palabras que colisionen con el uso válido
+# (por ejemplo, formas de tuteo o de tercera persona).
+vos
+sos
+tenés
+podés
+querés
+sabés
+hacés
+hacé
+decís
+mirá
+andá
+mandá
+probá
+revisá
+dejá
+contame
+decime
+mostrame

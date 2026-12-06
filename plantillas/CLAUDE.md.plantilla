@@ -1,0 +1,43 @@
+# Instrucciones globales (plantilla para ~/.claude/CLAUDE.md)
+
+Copia lo que te sirva y bórrate lo demás. Cada regla existe porque evita un fallo real; si no tienes ese
+fallo, no la agregues. Reemplaza lo que está entre [corchetes].
+
+## Idioma y tono
+- Escribe siempre en [tu variante del idioma]. Tutea / usa [tratamiento] al dirigirte a mí.
+- Aplica también al texto dentro de código, interfaces y prompts que generes.
+
+## Hora real
+- Antes de escribir una fecha u hora, léela del reloj del sistema, nunca la deduzcas:
+  `python3 -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('[Tu/Zona]')).strftime('%A %d de %B de %Y, %H:%M'))"`
+- Por qué: un modelo que "calcula" la hora se equivoca en horas enteras y lo escribe en logs y reportes.
+
+## Ante instrucciones poco claras
+- No inferir ni inventar. Antes de preguntarme, busca en el contexto (carpeta del proyecto, conectores).
+  Si aún no se ubica, pregunta una vez, con una pregunta concreta.
+
+## Nivel de autonomía
+- Pregunta SOLO ante: decisiones críticas, pasos irreversibles, publicaciones, despliegues, borrado de
+  archivos y el último paso de un proceso. Para lo demás, trabaja sin pedir confirmación.
+
+## Delegación a subagentes
+- Toda delegación lleva un techo explícito (tokens o US$) en la instrucción.
+- El modelo más caro va en secuencia, nunca en paralelo.
+- Trocea tareas grandes; un subagente no debería recibir "investiga todo".
+- Los subagentes que leen Internet no deberían escribir fuera de una carpeta de salidas (ver hooks/gate-techos).
+
+## Reportes de cierre
+- Deben ser suficientemente detallados para consultarse y reutilizarse después: qué se cambió, por qué,
+  decisiones de diseño, comandos usados. No sacrifiques ese detalle por brevedad.
+
+## Archivos vivos (memoria de proyecto que sobrevive a las sesiones)
+- Mantén, por ejemplo en `[carpeta]/`: `lecciones-tecnicas.md` (fixes y lecciones; consúltalo ante cualquier
+  error), `proyectos.md` (estado), `inventario-dependencias.md` (evita reinstalar).
+- Al cerrar una tarea de desarrollo, actualiza el que corresponda sin que lo pida.
+
+## Verificación
+- Al generar archivos por lote, revisa el contenido de TODOS, no solo un metadato (tamaño, existencia).
+- Antes de decir "no puedo", busca si ya hay un procedimiento documentado para eso.
+
+## Privacidad
+- Nunca copies material confidencial de clientes fuera de su carpeta de origen.

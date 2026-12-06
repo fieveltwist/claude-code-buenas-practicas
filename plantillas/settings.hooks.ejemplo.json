@@ -1,0 +1,19 @@
+{
+  "_instrucciones": "Fusiona estas claves con tu ~/.claude/settings.json (no lo reemplaces). Ajusta las rutas a donde copiaste los hooks. Reinicia Claude Code después.",
+  "cleanupPeriodDays": 365,
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "python3 ~/.claude/hooks/aviso_contexto.py", "timeout": 10 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "*",    "hooks": [ { "type": "command", "command": "python3 ~/.claude/hooks/gate_techos.py", "timeout": 10 } ] },
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "~/.claude/hooks/guardia_lexico.sh pre-commit", "timeout": 10 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Write|Edit", "hooks": [ { "type": "command", "command": "~/.claude/hooks/guardia_lexico.sh post-edit", "timeout": 10 } ] }
+    ],
+    "SubagentStop": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "python3 ~/.claude/hooks/gate_techos.py", "timeout": 10 } ] }
+    ]
+  }
+}
