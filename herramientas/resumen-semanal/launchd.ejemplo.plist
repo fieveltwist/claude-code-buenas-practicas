@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS: copia a ~/Library/LaunchAgents/com.ejemplo.resumen-semanal.plist, ajusta las rutas y carga con:
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.ejemplo.resumen-semanal.plist
+     Corre los viernes a las 12:30; si el Mac estaba dormido, corre al despertar. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.ejemplo.resumen-semanal</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/RUTA/A/claude-code-buenas-practicas/herramientas/resumen-semanal/resumen_semanal.py</string>
+    <string>--precios</string><string>/RUTA/A/precios.json</string>
+    <string>--notificar</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/Users/TU_USUARIO/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>12</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardErrorPath</key><string>/tmp/resumen-semanal.err</string>
+</dict>
+</plist>

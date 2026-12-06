@@ -1,6 +1,6 @@
 # Claude Code: buenas prácticas con hooks y herramientas
 
-Un kit pequeño y probado de hooks, scripts y plantillas para usar Claude Code con más control sobre el costo
+Un kit pequeño y probado de hooks, scripts, una skill y plantillas para usar Claude Code con más control sobre el costo
 del contexto, los subagentes y el estilo de lo que escribe. Nació de trabajo real y se limpió de datos
 personales: aquí solo hay diseño replicable.
 
@@ -15,6 +15,9 @@ personales: aquí solo hay diseño replicable.
 | [`hooks/gate-techos`](hooks/gate-techos) | Para subagentes: exige un techo explícito en cada delegación, vigila los tokens por subagente (aviso al 80 %, bloqueo al techo con un último `Write` de gracia), lanza el modelo caro en secuencia y restringe dónde pueden escribir los agentes que leen Internet. | En modo `bloqueo` niega herramientas: empieza en `aviso`. |
 | [`hooks/guardia-lexico`](hooks/guardia-lexico) | Detecta palabras o formas que no quieres en lo que Claude escribe (una variante regional, jerga, muletillas) y bloquea el `git commit` o avisa tras editar un archivo. | Puede dar falsos positivos: la lista es tuya. |
 | [`herramientas/costos-sesiones`](herramientas/costos-sesiones) | Lee tus transcripts locales y calcula el costo equivalente de API por carpeta, día o modelo. Solo lectura. | Ninguno. |
+| [`herramientas/resumen-semanal`](herramientas/resumen-semanal) | Cada semana compara tu gasto por carpeta contra la anterior, revisa que tus tareas programadas hayan corrido (opcional) y, si quieres, pide a un modelo ligero una lectura de 10 líneas con `claude -p`. Incluye un ejemplo de `launchd`. | Ninguno; con `--sin-llm` nada sale de tu equipo. |
+| [`skills/relevo-sesion`](skills/relevo-sesion) | Skill que escribe un documento de relevo (qué se hizo y con qué evidencia, qué falta, siguiente paso) para cerrar una sesión larga y retomarla limpia. Es la acción natural cuando salta el aviso de contexto. | Ninguno. |
+| [`docs/buenas-practicas-ia-universal.md`](docs/buenas-practicas-ia-universal.md) | Guía para cualquier modelo (Claude, ChatGPT, Gemini): bloque de instrucciones para pegar, hábitos de uso y puesta en marcha de una cuenta. | Ninguno. |
 | [`plantillas`](plantillas) | `CLAUDE.md` base (hora real, autonomía, delegación, reportes, archivos vivos) y un `settings` de ejemplo con los hooks. | Ninguno. |
 | [`docs`](docs) | Retención de sesiones (`cleanupPeriodDays`), formato de los transcripts, caché y diseño de hooks. | Ninguno. |
 
@@ -27,6 +30,8 @@ personales: aquí solo hay diseño replicable.
    en tu `~/.claude/settings.json`.
 4. Reinicia Claude Code. Para probar sin esperar a 300k: `AVISO_UMBRALES=50000,100000`.
 
+Para la skill de relevo: `cp -r skills/relevo-sesion ~/.claude/skills/` y dile a Claude "haz el relevo".
+
 Apagar: `AVISO_CONTEXTO=off`. Cada pieza trae su propia sección de configuración en la cabecera del archivo.
 
 ## Pruebas
@@ -35,6 +40,7 @@ Apagar: `AVISO_CONTEXTO=off`. Cada pieza trae su propia sección de configuraci�
 python3 -m unittest discover -s hooks/aviso-contexto
 python3 -m unittest discover -s hooks/gate-techos
 bash hooks/guardia-lexico/test_guardia.sh
+python3 -m unittest discover -s herramientas/resumen-semanal
 ```
 
 Solo biblioteca estándar de Python 3 (y `bash`). Probado en macOS; los hooks usan `fcntl`, así que en Windows
