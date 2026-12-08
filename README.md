@@ -21,6 +21,29 @@ personales: aquí solo hay diseño replicable.
 | [`plantillas`](plantillas) | `CLAUDE.md` base (hora real, autonomía, delegación, reportes, archivos vivos) y un `settings` de ejemplo con los hooks. | Ninguno. |
 | [`docs`](docs) | Retención de sesiones (`cleanupPeriodDays`), formato de los transcripts, caché y diseño de hooks. | Ninguno. |
 
+## Cómo no perder información entre sesiones
+
+Una sesión nueva de Claude Code no recibe la conversación anterior. Lo que no quede escrito en un archivo, o en la
+memoria que Claude Code guarda por su cuenta, hay que reconstruirlo. Estas dos prácticas se complementan:
+
+| | Archivos vivos | Relevo de sesión |
+|---|---|---|
+| Qué guarda | Lo que sirve para tareas futuras: fixes, lecciones, estado de proyectos, dependencias | El estado de la tarea en curso: qué se hizo, qué está verificado, qué falta |
+| Cuándo se escribe | Al cerrar cada tarea de desarrollo | Al cortar una sesión con trabajo pendiente |
+| Cuánto dura | Se mantiene y se corrige con el tiempo | Hasta que la tarea termina |
+| Dónde está | Sección "Archivos vivos" de [`plantillas/CLAUDE.md.plantilla`](plantillas/CLAUDE.md.plantilla) | [`skills/relevo-sesion`](skills/relevo-sesion) |
+
+Para activarlas:
+
+1. Copia la sección "Archivos vivos" de la plantilla a tu `~/.claude/CLAUDE.md` y reemplaza `[carpeta]` por una ruta tuya.
+   Pide ahí también que se lean al empezar a trabajar: un archivo que nadie lee no evita nada.
+2. Instala la skill: `mkdir -p ~/.claude/skills && cp -r skills/relevo-sesion ~/.claude/skills/`
+3. Antes de cerrar una sesión con pendientes, di "haz el relevo". En la sesión nueva, usa la frase de arranque que
+   queda escrita en el archivo.
+
+Son instrucciones, no una garantía: Claude puede omitir una actualización. Revisa de vez en cuando que los archivos
+reflejen lo que pasó, borra lo vencido y no escribas en ellos claves ni datos de terceros.
+
 ## Instalación rápida (aviso de contexto)
 
 1. Copia el hook: `cp hooks/aviso-contexto/aviso_contexto.py ~/.claude/hooks/`
@@ -30,7 +53,7 @@ personales: aquí solo hay diseño replicable.
    en tu `~/.claude/settings.json`.
 4. Reinicia Claude Code. Para probar sin esperar a 300k: `AVISO_UMBRALES=50000,100000`.
 
-Para la skill de relevo: `cp -r skills/relevo-sesion ~/.claude/skills/` y dile a Claude "haz el relevo".
+Para la skill de relevo: `mkdir -p ~/.claude/skills && cp -r skills/relevo-sesion ~/.claude/skills/` y dile a Claude "haz el relevo".
 
 Apagar: `AVISO_CONTEXTO=off`. Cada pieza trae su propia sección de configuración en la cabecera del archivo.
 
